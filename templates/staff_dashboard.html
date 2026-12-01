@@ -50,22 +50,22 @@
         </div>
 
         <!-- Time Display Grid -->
-        <div class="grid grid-cols-3 gap-3 mt-2">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 mt-2">
           <div class="bg-white/8 rounded-xl p-3 border border-white/10">
             <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wide block mb-1">Time In</span>
-            <span class="font-mono font-black text-lg text-emerald-400">
+            <span class="font-mono font-black text-sm sm:text-lg text-emerald-400">
               {{ today_attendance.time_in_str or today_attendance.time_in or '--:--' }}
             </span>
           </div>
           <div class="bg-white/8 rounded-xl p-3 border border-white/10">
             <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wide block mb-1">Time Out</span>
-            <span class="font-mono font-black text-lg text-slate-200">
+            <span class="font-mono font-black text-sm sm:text-lg text-slate-200">
               {{ today_attendance.time_out_str or today_attendance.time_out or '--:--' }}
             </span>
           </div>
-          <div class="bg-white/8 rounded-xl p-3 border border-white/10">
+          <div class="col-span-2 sm:col-span-1 bg-white/8 rounded-xl p-3 border border-white/10">
             <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wide block mb-1">Duration</span>
-            <span class="font-mono font-black text-lg {% if today_attendance and today_attendance.duration_hours %}text-yellow-400{% else %}text-slate-500{% endif %}">
+            <span class="font-mono font-black text-sm sm:text-lg {% if today_attendance and today_attendance.duration_hours %}text-yellow-400{% else %}text-slate-500{% endif %}">
               {% if today_attendance and today_attendance.duration_hours %}{{ today_attendance.duration_hours }}h{% else %}--{% endif %}
             </span>
           </div>

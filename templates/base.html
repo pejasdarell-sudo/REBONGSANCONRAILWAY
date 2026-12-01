@@ -29,22 +29,30 @@
   </style>
   {% block head %}{% endblock %}
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased flex h-screen overflow-hidden">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex h-[100dvh] overflow-hidden">
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed top-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none" style="min-width:280px;max-width:380px;"></div>
+  <div id="toastContainer" class="fixed top-4 right-3 left-3 sm:left-auto sm:top-5 sm:right-5 sm:w-96 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Sidebar -->
-  <aside class="w-64 bg-black text-white flex flex-col shadow-2xl flex-shrink-0 z-20 border-r border-yellow-500/20">
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+
+  <!-- Sidebar (Slide-over drawer on mobile, static on lg+) -->
+  <aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-black text-white flex flex-col shadow-2xl flex-shrink-0 border-r border-yellow-500/20 transform -translate-x-full transition-transform duration-200 ease-in-out lg:static lg:translate-x-0">
     <!-- Brand Header -->
-    <div class="p-5 border-b border-yellow-500/20 flex items-center gap-3">
-      <div class="p-2 bg-yellow-500/20 border border-yellow-500/30 rounded-xl">
-        <i data-lucide="church" class="w-6 h-6 text-yellow-500"></i>
+    <div class="p-5 border-b border-yellow-500/20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="p-2 bg-yellow-500/20 border border-yellow-500/30 rounded-xl shrink-0">
+          <i data-lucide="church" class="w-6 h-6 text-yellow-500"></i>
+        </div>
+        <div class="min-w-0">
+          <h2 class="font-extrabold text-sm tracking-wide text-white leading-tight truncate">RebongSancon</h2>
+          <p class="text-[11px] text-yellow-500/80 font-medium truncate">Funeral Services MS</p>
+        </div>
       </div>
-      <div>
-        <h2 class="font-extrabold text-sm tracking-wide text-white leading-tight">RebongSancon</h2>
-        <p class="text-[11px] text-yellow-500/80 font-medium">Funeral Services MS</p>
-      </div>
+      <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
     </div>
 
     <!-- Navigation Links -->
@@ -122,41 +130,51 @@
   <!-- Main Content Shell -->
   <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
     <!-- Top Header Bar -->
-    <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shadow-sm z-10 flex-shrink-0">
-      <div class="flex items-center gap-3">
-        <div class="flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-3 py-1 rounded-full text-xs font-semibold">
+    <header class="h-14 sm:h-16 bg-white border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-2 shadow-sm z-10 flex-shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <!-- Mobile Hamburger Button -->
+        <button type="button" onclick="toggleSidebar(true)" aria-label="Open navigation menu" class="lg:hidden p-2 -ml-1 rounded-xl text-slate-700 hover:bg-slate-100 active:scale-95 transition-all shrink-0">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Mobile Brand Pill -->
+        <a href="/dashboard" class="lg:hidden flex items-center gap-1.5 min-w-0">
+          <span class="font-black text-sm text-slate-900 tracking-tight truncate">RebongSancon</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-3 py-1 rounded-full text-xs font-semibold shrink-0">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>ESP32 Gateway Active</span>
         </div>
         <!-- Page Title Breadcrumb -->
-        <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+        <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 font-medium truncate">
           <span>RebongSancon</span>
-          <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-          <span class="text-slate-700 font-semibold">{% block breadcrumb %}{% endblock %}</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="text-slate-700 font-semibold truncate">{% block breadcrumb %}{% endblock %}</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         {% if session.get('username') %}
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3">
           <!-- User Info -->
           <div class="hidden sm:flex flex-col text-right">
             <span class="text-xs font-bold text-slate-800 leading-tight">{{ session.get('username') }}</span>
             <span class="text-[10px] text-slate-400 font-medium">{{ session.get('role') }}</span>
           </div>
           <!-- Avatar -->
-          <div class="w-8 h-8 rounded-full bg-black text-yellow-400 flex items-center justify-center font-bold text-sm border-2 border-yellow-500/30 shadow-sm select-none">
+          <div class="w-8 h-8 rounded-full bg-black text-yellow-400 flex items-center justify-center font-bold text-sm border-2 border-yellow-500/30 shadow-sm select-none shrink-0">
             {{ (session.get('username') or '')[:1] | upper }}
           </div>
           <!-- Action Links -->
-          <div class="flex items-center gap-1">
+          <div class="flex items-center gap-0.5 sm:gap-1">
             <a href="/profile" title="My Profile" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors {% if page == 'profile' %}bg-yellow-500/10 text-yellow-700{% endif %}">
               <i data-lucide="user" class="w-4 h-4"></i>
             </a>
-            <a href="/change_password" title="Change Password" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+            <a href="/change_password" title="Change Password" class="hidden sm:inline-flex p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors">
               <i data-lucide="key-round" class="w-4 h-4"></i>
             </a>
-            <a href="/logout" title="Logout" class="p-2 rounded-lg text-red-400 hover:text-red-600 hover:bg-red-50 transition-colors">
+            <a href="/logout" title="Logout" class="p-2 rounded-lg text-red-500 hover:text-red-600 hover:bg-red-50 transition-colors">
               <i data-lucide="log-out" class="w-4 h-4"></i>
             </a>
           </div>
@@ -166,14 +184,58 @@
     </header>
 
     <!-- Main Dynamic Content -->
-    <main class="flex-1 overflow-y-auto bg-slate-50 p-6 lg:p-8">
+    <main class="flex-1 overflow-y-auto overflow-x-hidden bg-slate-50 p-3.5 sm:p-6 lg:p-8 pb-24 lg:pb-8">
       {% block content %}{% endblock %}
     </main>
+
+    <!-- Mobile Bottom Quick Navigation Bar (Phone / Tablet) -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-black/95 backdrop-blur-md border-t border-yellow-500/25 px-1.5 py-1 pb-safe grid grid-cols-5 items-center text-[10px] font-semibold text-gray-400 shadow-[0_-8px_24px_rgba(0,0,0,0.2)]">
+      <a href="/dashboard" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors {% if page == 'dashboard' %}text-yellow-400 font-bold{% else %}hover:text-white{% endif %}">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Home</span>
+      </a>
+      <a href="/pos" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors {% if page == 'pos' %}text-yellow-400 font-bold{% else %}hover:text-white{% endif %}">
+        <i data-lucide="scan-line" class="w-4 h-4"></i>
+        <span>POS</span>
+      </a>
+      <a href="/inventory" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors {% if page == 'inventory' %}text-yellow-400 font-bold{% else %}hover:text-white{% endif %}">
+        <i data-lucide="boxes" class="w-4 h-4"></i>
+        <span>Stocks</span>
+      </a>
+      <a href="/billing" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors {% if page == 'billing' %}text-yellow-400 font-bold{% else %}hover:text-white{% endif %}">
+        <i data-lucide="receipt-text" class="w-4 h-4"></i>
+        <span>Billing</span>
+      </a>
+      <button type="button" onclick="toggleSidebar(true)" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl hover:text-white transition-colors">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+        <span>More</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Initialize Lucide Icons -->
   <script>
     lucide.createIcons();
+
+    // ─── Mobile Sidebar Drawer Toggle ──────────────────────────────────────
+    window.toggleSidebar = function(forceOpen) {
+      const sidebar = document.getElementById('appSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (!sidebar || !backdrop) return;
+      const isClosed = sidebar.classList.contains('-translate-x-full');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isClosed;
+      if (shouldOpen) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    };
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') toggleSidebar(false);
+    });
 
     // ─── Global Toast System ───────────────────────────────────────────────
     window.showToast = function(message, type = 'info', duration = 4000) {
@@ -196,8 +258,7 @@
 
       const toast = document.createElement('div');
       toast.id = id;
-      toast.className = `toast-enter pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${colorClass}`;
-      toast.style.cssText = 'min-width:260px;max-width:380px;';
+      toast.className = `toast-enter pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium w-full ${colorClass}`;
       toast.innerHTML = `
         <i data-lucide="${iconName}" class="w-4 h-4 shrink-0 mt-0.5"></i>
         <span class="flex-1 leading-snug">${message}</span>

@@ -15,18 +15,18 @@
     .input-focus:focus { box-shadow: 0 0 0 3px rgba(234,179,8,0.15); }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center font-sans antialiased relative overflow-hidden"
+<body class="min-h-screen flex items-center justify-center font-sans antialiased relative overflow-y-auto overflow-x-hidden py-6 px-3 sm:px-4"
       style="background-image: url('/static/images/background.jpg'); background-size: cover; background-position: center;">
 
   <!-- Overlay -->
-  <div class="absolute inset-0 bg-black/50"></div>
+  <div class="fixed inset-0 bg-black/55"></div>
 
   <!-- Login Card -->
-  <div class="fade-up relative z-10 w-full max-w-5xl mx-4">
-    <div class="bg-white rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.4)] border border-yellow-500/10 flex flex-col md:flex-row">
+  <div class="fade-up relative z-10 w-full max-w-5xl">
+    <div class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.4)] border border-yellow-500/10 flex flex-col md:flex-row">
 
       <!-- Left — Image + Branding -->
-      <div class="md:w-1/2 relative min-h-[260px] md:min-h-[580px]">
+      <div class="md:w-1/2 relative min-h-[190px] sm:min-h-[240px] md:min-h-[580px]">
         <img
           src="/static/images/login_bg.jpg"
           alt="Rebong Sancon Funeral Services"
@@ -34,23 +34,23 @@
           onerror="this.src='https://images.unsplash.com/photo-1596701062351-8c2c14d1fce0?auto=format&fit=crop&w=1000&q=80'"
         />
         <!-- Gradient overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent"></div>
 
         <!-- Bottom branding -->
-        <div class="absolute bottom-0 left-0 p-8 slide-left">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2.5 bg-yellow-500/20 border border-yellow-500/30 rounded-xl">
-              <i data-lucide="church" class="w-6 h-6 text-yellow-400"></i>
+        <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-8 slide-left">
+          <div class="flex items-center gap-3 mb-2 sm:mb-4">
+            <div class="p-2 sm:p-2.5 bg-yellow-500/20 border border-yellow-500/30 rounded-xl">
+              <i data-lucide="church" class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400"></i>
             </div>
             <div>
-              <h1 class="text-2xl font-black text-yellow-400 leading-tight drop-shadow-sm">RebongSancon</h1>
-              <p class="text-xs text-gray-300 font-medium">Funeral Services</p>
+              <h1 class="text-xl sm:text-2xl font-black text-yellow-400 leading-tight drop-shadow-sm">RebongSancon</h1>
+              <p class="text-[11px] sm:text-xs text-gray-300 font-medium">Funeral Services</p>
             </div>
           </div>
-          <p class="text-sm text-gray-300 font-medium leading-relaxed max-w-xs">
+          <p class="hidden sm:block text-sm text-gray-300 font-medium leading-relaxed max-w-xs">
             Compassionate care &amp; dignified service — integrated management system.
           </p>
-          <div class="mt-4 flex items-center gap-2">
+          <div class="mt-2 sm:mt-4 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span class="text-xs text-emerald-300 font-semibold">System Online</span>
           </div>
@@ -58,13 +58,13 @@
       </div>
 
       <!-- Right — Form -->
-      <div class="md:w-1/2 p-10 md:p-14 flex flex-col justify-center bg-white">
-        <div class="mb-8">
-          <div class="inline-flex p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-2xl mb-5">
-            <i data-lucide="log-in" class="w-7 h-7 text-yellow-600"></i>
+      <div class="md:w-1/2 p-6 sm:p-10 md:p-14 flex flex-col justify-center bg-white">
+        <div class="mb-6 sm:mb-8">
+          <div class="inline-flex p-2.5 sm:p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-2xl mb-4 sm:mb-5">
+            <i data-lucide="log-in" class="w-6 h-6 sm:w-7 sm:h-7 text-yellow-600"></i>
           </div>
-          <h2 class="text-2xl font-black text-slate-800 tracking-tight">Welcome back</h2>
-          <p class="text-slate-500 text-sm mt-1 font-medium">Sign in to your account to continue</p>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">Welcome back</h2>
+          <p class="text-slate-500 text-xs sm:text-sm mt-1 font-medium">Sign in to your account to continue</p>
         </div>
 
         {% with messages = get_flashed_messages() %}

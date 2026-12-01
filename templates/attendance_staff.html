@@ -63,13 +63,13 @@
         <div class="grid grid-cols-2 gap-3">
           <div class="bg-white p-3.5 rounded-xl border border-slate-200">
             <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wide mb-1">Time In</span>
-            <span class="font-mono text-xl font-black text-emerald-700 tabular-nums">
+            <span class="font-mono text-base sm:text-xl font-black text-emerald-700 tabular-nums">
               {{ today_attendance.time_in_str or today_attendance.time_in or '--:--' }}
             </span>
           </div>
           <div class="bg-white p-3.5 rounded-xl border border-slate-200">
             <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wide mb-1">Time Out</span>
-            <span class="font-mono text-xl font-black text-slate-800 tabular-nums">
+            <span class="font-mono text-base sm:text-xl font-black text-slate-800 tabular-nums">
               {{ today_attendance.time_out_str or today_attendance.time_out or '--:--' }}
             </span>
           </div>
@@ -124,7 +124,33 @@
       <span class="text-xs text-slate-400 font-medium">Recent records</span>
     </div>
 
-    <div class="overflow-x-auto">
+    <!-- Mobile History Cards -->
+    <div class="md:hidden divide-y divide-slate-100">
+      {% for h in attendance_history %}
+      <div class="p-4 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-800">{{ h.log_date }}</span>
+          {% if h.status == 'On Duty' %}
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">On Duty</span>
+          {% else %}
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">Completed</span>
+          {% endif %}
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-[11px]">
+          <div class="bg-slate-50 p-2 rounded-lg"><span class="text-slate-400 block text-[9px] uppercase font-bold">In</span><span class="font-mono font-bold text-emerald-700">{{ h.time_in_str or h.time_in or '--' }}</span></div>
+          <div class="bg-slate-50 p-2 rounded-lg"><span class="text-slate-400 block text-[9px] uppercase font-bold">Out</span><span class="font-mono font-bold text-slate-700">{{ h.time_out_str or h.time_out or '--' }}</span></div>
+          <div class="bg-slate-50 p-2 rounded-lg"><span class="text-slate-400 block text-[9px] uppercase font-bold">Duration</span><span class="font-mono font-bold text-slate-700">{% if h.duration_hours %}{{ h.duration_hours }} hrs{% else %}--{% endif %}</span></div>
+        </div>
+      </div>
+      {% else %}
+      <div class="px-6 py-12 text-center">
+        <i data-lucide="calendar-x-2" class="w-10 h-10 text-slate-200 mx-auto mb-2"></i>
+        <p class="text-slate-400 font-medium text-xs">No attendance records yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="hidden md:block overflow-x-auto">
       <table class="w-full text-left text-xs">
         <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 uppercase tracking-wide text-[11px]">
           <tr>

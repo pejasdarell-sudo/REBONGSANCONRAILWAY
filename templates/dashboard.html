@@ -143,7 +143,7 @@
       </div>
 
       <!-- Summary Pill Indicators Below Chart -->
-      <div class="grid grid-cols-3 gap-3 pt-3 border-t border-slate-100 text-center">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-3 border-t border-slate-100 text-center">
         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
           <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Gross Billed</span>
           <span class="text-sm font-black text-slate-800">{{ analytics.total_revenue | currency }}</span>
@@ -196,7 +196,7 @@
 
     <!-- Casket Stock Inventory Health (Col 7) -->
     <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
             <i data-lucide="boxes" class="w-4 h-4 text-emerald-500"></i>

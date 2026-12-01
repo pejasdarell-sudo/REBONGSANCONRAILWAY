@@ -26,7 +26,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
     
     <!-- Account Creation Form (5 Cols) -->
-    <div class="lg:col-span-5 bg-white p-7 rounded-2xl shadow-sm border border-slate-200">
+    <div class="lg:col-span-5 bg-white p-5 sm:p-7 rounded-2xl shadow-sm border border-slate-200">
       <div class="flex items-center gap-2 pb-4 mb-5 border-b border-slate-100">
         <div class="p-2 bg-yellow-500/10 text-yellow-600 rounded-xl">
           <i data-lucide="user-plus" class="w-5 h-5"></i>
@@ -58,7 +58,7 @@
           />
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-700 uppercase text-[11px] mb-1.5">Email Address *</label>
             <input
@@ -140,7 +140,63 @@
         </span>
       </div>
 
-      <div class="overflow-x-auto">
+      <!-- Mobile User Cards -->
+      <div class="md:hidden divide-y divide-slate-100">
+        {% for u in users %}
+        <div class="p-4 space-y-2.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full shrink-0 {% if u.role == 'Admin' %}bg-black text-yellow-500 border border-yellow-500/40{% else %}bg-slate-100 text-slate-700{% endif %} font-bold flex items-center justify-center text-xs">
+                {{ (u.username or 'U')[0] | upper }}
+              </div>
+              <div class="min-w-0">
+                <span class="font-bold text-slate-800 block text-sm truncate">{{ u.full_name or u.username }}</span>
+                <span class="text-[11px] font-mono text-slate-400">@{{ u.username }}</span>
+              </div>
+            </div>
+            {% if u.role == 'Admin' %}
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black text-yellow-400 border border-yellow-500/30 shrink-0">Admin</span>
+            {% else %}
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">Staff</span>
+            {% endif %}
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 space-y-0.5">
+            <div class="text-slate-800 font-semibold truncate">{{ u.email or '--' }}</div>
+            <div class="text-[11px] text-amber-700 font-mono">{{ u.contact_no or '--' }}</div>
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              data-username="{{ u.username }}"
+              data-fullname="{{ u.full_name or '' }}"
+              data-email="{{ u.email or '' }}"
+              data-contact="{{ u.contact_no or '' }}"
+              data-role="{{ u.role or 'Staff' }}"
+              onclick="openEditUser(this)"
+              class="flex-1 py-2 text-xs font-bold text-yellow-800 bg-yellow-50 hover:bg-yellow-100 border border-yellow-200 rounded-xl transition-colors flex items-center justify-center gap-1"
+            >
+              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+              <span>Edit Account</span>
+            </button>
+            {% if u.username != session.get('username') %}
+            <button
+              type="button"
+              data-username="{{ u.username }}"
+              onclick="confirmDeleteUser(this.getAttribute('data-username'))"
+              class="px-3 py-2 text-xs text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 rounded-xl transition-colors"
+              title="Delete User"
+            >
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+            {% endif %}
+          </div>
+        </div>
+        {% else %}
+        <div class="px-5 py-8 text-center text-slate-400 text-xs">No users found.</div>
+        {% endfor %}
+      </div>
+
+      <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
             <tr>
@@ -375,7 +431,7 @@
         <p class="text-[10px] text-slate-400 mt-1">This email is stored in the system and used for attendance records & notifications.</p>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label class="block font-bold text-slate-700 uppercase text-[11px] mb-1">Mobile Number</label>
           <input
